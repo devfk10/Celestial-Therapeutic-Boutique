@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Celestial Therapeutic Boutique | Premium Spiritual Sanctuary</title>
+    
+    <!-- Advanced SEO & Open Graph Metadata -->
+    <meta name="description" content="Step into a modern sanctuary of spiritual transformation. Discover multi-dimensional therapeutic alignments, celestial publications, and empowering soul-guided programs.">
+    <meta name="keywords" content="spiritual sanctuary, quantum healing, shadow work, aura alignment, soul academy">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="#">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    
+    <meta property="og:title" content="Celestial Therapeutic Boutique | Premium Spiritual Sanctuary">
+    <meta property="og:description" content="A multi-dimensional sanctuary dedicated to spiritual transformation and quantum aura architecture.">
+    <meta property="og:image" content="images/og-share-image.jpg">
+    <meta property="og:type" content="website">
+
+    <!-- CDN Preloading for Performance -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS Reset & Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --primary-bg: #060911;
+            --secondary-bg: #0d1322;
+            --gold: #d4af37;
+            --gold-glow: rgba(212, 175, 55, 0.25);
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --font-heading: 'Cormorant Garamond', serif;
+            --font-body: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--primary-bg);
+            color: var(--text-light);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; transition: color 0.3s; }
+        img { max-width: 100%; height: auto; display: block; }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Pure JS Intersection Observer Reveal Style */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Header Navigation Mechanics */
+        header {
+            background-color: transparent;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0);
+            backdrop-filter: blur(0px);
+            transition: all 0.4s ease-in-out;
+        }
+
+        header.sticky {
+            background-color: rgba(6, 9, 17, 0.9);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+            backdrop-filter: blur(15px);
+            padding: 5px 0;
+        }
+
+        .nav-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo img {
+            height: 65px;
+            filter: drop-shadow(0 0 5px var(--gold-glow));
+            transition: height 0.3s;
+        }
+        header.sticky .logo img { height: 55px; }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            font-weight: 400;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 5px 0;
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--gold);
+            transition: width 0.3s;
+        }
+
+        nav ul li a:hover::after, nav ul li a.active::after {
+            width: 100%;
+        }
+        
+        nav ul li a:hover, nav ul li a.active { color: var(--gold); }
+
+        /* Hero Section with Cross-Browser Compatibility (iOS Safari Fix) */
+        .hero {
+            padding: 260px 0 180px;
+            background: linear-gradient(rgba(6, 9, 17, 0.55), rgba(6, 9, 17, 0.95)), url('images/session2.webp') no-repeat center center/cover;
+            text-align: center;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+        }
+        @media (min-width: 1025px) {
+            .hero { background-attachment: fixed; } /* Fallback for mobile/tablets to avoid performance jitter */
+        }
+
+        .hero h1 {
+            font-family: var(--font-heading);
+            font-size: 4.8rem;
+            color: var(--gold);
+            margin-bottom: 25px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            text-shadow: 0 0 25px var(--gold-glow);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 800px;
+            margin: 0 auto 45px;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        /* Buttons & Dynamic Grouping */
+        .cta-btn {
+            display: inline-block;
+            background-color: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            padding: 12px 35px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            letter-spacing: 2px;
+            border-radius: 2px;
+        }
+
+        .cta-btn:hover, .cta-btn:focus {
+            background-color: var(--gold);
+            color: var(--primary-bg);
+            box-shadow: 0 0 25px var(--gold-glow);
+            transform: translateY(-3px);
+            outline: none;
+        }
+
+        .cta-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        section { padding: 120px 0; }
+        .bg-alt { background-color: var(--secondary-bg); }
+
+        .section-header {
+            text-align: center;
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 70px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .section-header::after {
+            content: '✧';
+            display: block;
+            font-size: 1.3rem;
+            color: var(--gold);
+            margin-top: 10px;
+        }
+
+        /* Structural Framework Overhauls */
+        .grid-split { display: grid; grid-template-columns: repeat(2, 1fr); gap: 60px; align-items: center; }
+        .grid-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 35px; }
+
+        /* Profile & Layout Frames */
+        .profile-container img {
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            width: 100%;
+            transition: transform 0.5s ease;
+        }
+        .profile-container:hover img { transform: scale(1.02); }
+
+        .text-block h2 { font-family: var(--font-heading); font-size: 2.8rem; color: var(--gold); margin-bottom: 20px; }
+        .text-block h3 { font-size: 1.15rem; font-weight: 400; margin-bottom: 25px; color: var(--text-light); letter-spacing: 1px; }
+        .text-block p { margin-bottom: 20px; color: var(--text-muted); font-size: 1rem; text-align: justify; }
+
+        /* Luxury Flex/Grid Cards */
+        .sacred-card {
+            background-color: var(--secondary-bg);
+            border: 1px solid rgba(212, 175, 55, 0.05);
+            overflow: hidden;
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .bg-alt .sacred-card { background-color: var(--primary-bg); }
+
+        .sacred-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        }
+
+        .card-graphic { position: relative; overflow: hidden; }
+        .card-graphic img { width: 100%; height: 280px; object-fit: cover; transition: transform 0.5s ease; }
+        .sacred-card:hover .card-graphic img { transform: scale(1.06); }
+
+        .card-meta {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            background: rgba(6, 9, 17, 0.9);
+            padding: 5px 12px;
+            font-size: 0.75rem;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            backdrop-filter: blur(5px);
+        }
+
+        .card-body { padding: 30px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .card-body h3 { font-family: var(--font-heading); color: var(--gold); margin-bottom: 15px; font-size: 1.7rem; letter-spacing: 1px; }
+        .card-body p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 20px; }
+
+        .course-details {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            border-top: 1px solid rgba(212,175,55,0.1);
+            padding-top: 15px;
+        }
+        .course-details span i { color: var(--gold); margin-right: 5px; }
+
+        /* Embedded Dynamic Audio/Video Components */
+        .media-embed-box {
+            margin-top: 30px;
+            background: #04060a;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            padding: 10px;
+            position: relative;
+        }
+        .media-embed-box iframe { display: block; border: none; width: 100%; }
+
+        /* Smooth CSS Accordion System */
+        .faq-container { max-width: 850px; margin: 0 auto; }
+        .faq-item { background: var(--secondary-bg); margin-bottom: 15px; border: 1px solid rgba(212, 175, 55, 0.05); }
+        .faq-question { padding: 22px 30px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 500; color: var(--gold); }
+        .faq-question i { transition: transform 0.3s; }
+        .faq-item.active .faq-question i { transform: rotate(180deg); }
+        
+        .faq-answer-wrapper {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .faq-answer { padding: 0 30px 22px; color: var(--text-muted); font-size: 0.95rem; }
+
+        /* Multi-Client Testimonial Layout */
+        .testimonial-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; max-width: 1000px; margin: 0 auto; }
+        .testimonial-item { background: var(--secondary-bg); padding: 40px; border: 1px solid rgba(212, 175, 55, 0.05); position: relative; }
+        .testimonial-item p { font-style: italic; font-size: 1.05rem; color: var(--text-light); margin-bottom: 20px; font-family: var(--font-heading); }
+        .testimonial-item span { color: var(--gold); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1.5px; }
+
+        /* Integrated Formspree Contact Form */
+        .contact-box { max-width: 750px; margin: 0 auto; background: var(--secondary-bg); padding: 50px; border: 1px solid rgba(212, 175, 55, 0.05); }
+        .form-group { margin-bottom: 25px; }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            background: var(--primary-bg);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            padding: 16px;
+            color: var(--text-light);
+            font-family: var(--font-body);
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+        .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 10px rgba(212,175,55,0.1); }
+
+        /* Production Grade Footer */
+        footer {
+            background-color: #030509;
+            padding: 80px 0 40px;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        .footer-grid { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 40px; margin-bottom: 60px; }
+        .footer-col h4 { font-family: var(--font-heading); color: var(--gold); font-size: 1.4rem; margin-bottom: 25px; text-transform: uppercase; letter-spacing: 1px; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a:hover { color: var(--gold); }
+        .social-links { display: flex; gap: 15px; margin-top: 20px; font-size: 1.2rem; }
+        .social-links a:hover { color: var(--gold); }
+        .footer-bottom { text-align: center; padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.05); font-size: 0.75rem; letter-spacing: 0.5px; }
+
+        /* Universal Top Trigger utilities */
+        #back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--gold);
+            color: var(--primary-bg);
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            border-radius: 2px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+        }
+        #back-to-top.visible { opacity: 1; visibility: visible; }
+        #back-to-top:hover { transform: translateY(-5px); }
+
+        @media (max-width: 1024px) {
+            .grid-cards { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+            .testimonial-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .grid-split, .grid-cards, .footer-grid { grid-template-columns: 1fr; }
+            .nav-box { flex-direction: column; gap: 15px; }
+            nav ul { flex-wrap: wrap; justify-content: center; gap: 15px; }
+            .hero h1 { font-size: 2.8rem; }
+            .section-header { font-size: 2.2rem; }
+            .contact-box { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Back to Top Trigger Button -->
+    <div id="back-to-top" onclick="window.scrollTo(0,0)" aria-label="Back to top"><i class="fas fa-chevron-up" aria-hidden="true"></i></div>
+
+    <!-- Header Navigation Platform -->
+    <header id="main-header">
+        <div class="container nav-box">
+            <div class="logo">
+                <img src="images/celestial-Therapy-Boutique-logo-png-1-1.png" alt="Celestial Therapeutic Boutique Main Brand Logo">
+            </div>
+            <nav aria-label="Main Website Navigation">
+                <ul>
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#services" class="nav-link">Services</a></li>
+                    <li><a href="#publications" class="nav-link">Publications</a></li>
+                    <li><a href="#podcast" class="nav-link">Podcast</a></li>
+                    <li><a href="#courses" class="nav-link">Courses</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Access Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Celestial Therapeutic Boutique</h1>
+            <p>Step into a modern, multi-dimensional sanctuary where subconscious shadow integration meets refined source alignment workflows.</p>
+            <div class="cta-group">
+                <a href="#services" class="cta-btn">Book Consultation</a>
+                <a href="#courses" class="cta-btn" style="background: var(--gold); color: var(--primary-bg);">Explore Academy</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bio / About Section -->
+    <section id="about" class="bg-alt reveal">
+        <div class="container grid-split">
+            <div class="profile-container">
+                <img src="images/WhatsApp-Image-2025-01-22-at-23.03.56_4f69bd57.webp" alt="Spiritual Alchemist Profile Portrait" loading="lazy">
+            </div>
+            <div class="text-block">
+                <h2>Meet Your Guide</h2>
+                <h3>Bridging Scientific Psychological Principles with Metaphysical Integration</h3>
+                <p>Welcome. I provide structured metaphysical guidance frameworks and strategic shadow dissolution parameters built directly for starseeds, intuitives, and high-performing leaders operating on advanced earth timelines.</p>
+                <p>By blending modern psychological therapeutics with ancient cosmic wisdom, our private sessions give you a secure, grounded architecture to resolve ancestral blocks and establish absolute spiritual clarity.</p>
+                <a href="#contact" class="cta-btn" style="margin-top: 15px;">Connect Personally</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="reveal">
+        <div class="container">
+            <h2 class="section-header">Sacred Modalities</h2>
+            <div class="grid-cards">
+                <!-- Modality 1 -->
+                <div class="sacred-card">
+                    <div class="card-graphic">
+                        <img src="images/session2.webp" alt="Quantum Aura Grid Alignment Session Artwork" loading="lazy">
+                        <div class="card-meta">90 Mins</div>
+                    </div>
+                    <div class="card-body">
+                        <h3>Quantum Grid Healing</h3>
+                        <p>Recalibrate your physical structures and energetic grids using pure celestial resonance parameters to dissolve historic matrix distortions.</p>
+                        <div class="course-details" style="border:none; padding:0; margin-bottom:15px;"><span><i class="fas fa-tag"></i> Consult for Pricing</span></div>
+                        <a href="#contact" class="cta-btn">Inquire Session</a>
+                    </div>
+                </div>
+                <!-- Modality 2 -->
+                <div class="sacred-card">
+                    <div class="card-graphic">
+                        <img src="images/horror.jpg" alt="Deep Subconscious Shadow Work Integration Image" loading="lazy">
+                        <div class="card-meta">120 Mins</div>
+                    </div>
+                    <div class="card-body">
+                        <h3>Shadow & Aura Integration</h3>
+                        <p>Dismantle old ego structures, clear cellular core trauma patterns, and smoothly assimilate fragmented elements of your aura securely.</p>
+                        <div class="course-details" style="border:none; padding:0; margin-bottom:15px;"><span><i class="fas fa-tag"></i> Consult for Pricing</span></div>
+                        <a href="#contact" class="cta-btn">Inquire Session</a>
+                    </div>
+                </div>
+                <!-- Modality 3 -->
+                <div class="sacred-card">
+                    <div class="card-graphic">
+                        <img src="images/Untitled-1.jpg" alt="Cosmic Council Star Lineage Transmission Graphic" loading="lazy">
+                        <div class="card-meta">60 Mins</div>
+                    </div>
+                    <div class="card-body">
+                        <h3>Cosmic Council Clearing</h3>
+                        <p>Establish channels to universal guidance grids to decipher intuitive cellular codes relative to your stellar origins.</p>
+                        <div class="course-details" style="border:none; padding:0; margin-bottom:15px;"><span><i class="fas fa-tag"></i> Consult for Pricing</span></div>
+                        <a href="#contact" class="cta-btn">Inquire Session</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Publications Book Gallery Layout -->
+    <section id="publications" class="bg-alt reveal">
+        <div class="container">
+            <h2 class="section-header">Sacred Literature</h2>
+            <div class="grid-cards">
+                <!-- Book Card 1 -->
+                <div class="sacred-card">
+                    <div class="card-graphic">
+                        <img src="images/Untitled-1.jpg" alt="Volume I Spiritual Code Manual Book Cover" loading="lazy">
+                    </div>
+                    <div class="card-body">
+                        <h3>The Book of Radiance (Vol I)</h3>
+                        <p>A comprehensive physical master key outlining absolute rules for dynamic energetic defense and light language grounding architectures.</p>
+                        <a href="#" class="cta-btn" style="font-size:0.8rem; padding:10px 20px;"><i class="fab fa-amazon"></i> Purchase on Amazon</a>
+                    </div>
+                </div>
+                <!-- Book Card 2 -->
+                <div class="sacred-card">
+                    <div class="card-graphic">
+                        <img src="images/session2.webp" alt="Volume II Shadow Dynamics Workbook Cover" loading="lazy">
+                    </div>
+                    <div class="card-body">
+                        <h3>Subconscious Maps (Vol II)</h3>
+                        <p>An interactive, daily journal workbook featuring practical self-assessment sequences tracking cellular integration indexes.</p>
+                        <a href="#" class="cta-btn" style="font-size:0.8rem; padding:10px 20px;"><i class="fab fa-amazon"></i> Purchase on Amazon</a>
+                    </div>
+                </div>
+                <!-- Book Card 3 -->
+                <div class="sacred-card">
+                    <div class="card-graphic">
+                        <img src="images/horror.jpg" alt="Volume III Starseed Templates Manual Cover" loading="lazy">
+                    </div>
+                    <div class="card-body">
+                        <h3>Cosmic Blueprints (Vol III)</h3>
+                        <p>Deep metaphysical transmissions engineered to safely accelerate latent sensory fields and calibrate multi-dimensional grids.</p>
+                        <a href="#" class="cta-btn" style="font-size:0.8rem; padding:10px 20px;"><i class="fab fa-amazon"></i> Purchase on Amazon</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Podcast / Media Section (Iframe Integrated) -->
+    <section id="podcast" class="reveal">
+        <div class="container grid-split">
+            <div class="profile-container">
+                <img src="images/podcast.jpg" alt="On-Air Cosmic Broadcast Session Appearance" loading="lazy">
+            </div>
+            <div class="text-block">
+                <h2>On-Air Galactic Broadcasts</h2>
+                <h3>The Cosmic Transmission Podcast Channel</h3>
+                <p>Expand your conscious field and trace key starseed architectures live. Our production panel tracks psychic evolutionary psychological insights alongside multi-dimensional matrix frameworks weekly.</p>
+                
+                <!-- Live Professional Spotify Player Mock Embed Structure -->
+                <div class="media-embed-box">
+                    <iframe src="https://open.spotify.com/embed/episode/779A9906666?utm_source=generator&theme=0" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" aria-label="Spotify Podcast Player"></iframe>
+                </div>
+                
+                <p style="margin-top: 20px; font-size: 0.9rem; color: var(--gold);">Also broadcasted live via: Apple Podcast, YouTube Premium, and Amazon Audio networks.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Online Courses Section -->
+    <section id="courses" class="bg-alt reveal">
+        <div class="container">
+            <h2 class="section-header">Quantum Soul Academy</h2>
+            <div class="grid-cards">
+                <!-- Academy Course 1 -->
+                <div class="sacred-card">
+                    <div class="card-body">
+                        <div>
+                            <p style="color: var(--gold); font-size: 0.75rem; letter-spacing: 2px; margin-bottom: 5px;">FOUNDATIONAL TRAINING</p>
+                            <h3>Beginner Spiritual Awakening</h3>
+                            <p>Master basic energy cleansing methods, clear entity debris fields, and lock your primary auric seals efficiently against day-to-day pollution.</p>
+                        </div>
+                        <div>
+                            <div class="course-details">
+                                <span><i class="far fa-clock"></i> 6 Weeks</span>
+                                <span><i class="far fa-file-alt"></i> 12 Lessons</span>
+                                <span><i class="fas fa-certificate"></i> Certified</span>
+                            </div>
+                            <a href="#contact" class="cta-btn" style="width: 100%;">Enroll / Inquire Course</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Academy Course 2 -->
+                <div class="sacred-card">
+                    <div class="card-body">
+                        <div>
+                            <p style="color: var(--gold); font-size: 0.75rem; letter-spacing: 2px; margin-bottom: 5px;">INTERMEDIATE INTUITION</p>
+                            <h3>Chakra Healing Masterclass</h3>
+                            <p>Advanced mechanics map internal chakra nodes, endocrine energy tracking matrix networks, and quantum timeline integration methods.</p>
+                        </div>
+                        <div>
+                            <div class="course-details">
+                                <span><i class="far fa-clock"></i> 8 Weeks</span>
+                                <span><i class="far fa-file-alt"></i> 18 Lessons</span>
+                                <span><i class="fas fa-certificate"></i> Certified</span>
+                            </div>
+                            <a href="#contact" class="cta-btn" style="width: 100%;">Enroll / Inquire Course</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Academy Course 3 -->
+                <div class="sacred-card">
+                    <div class="card-body">
+                        <div>
+                            <p style="color: var(--gold); font-size: 0.75rem; letter-spacing: 2px; margin-bottom: 5px;">ADVANCED CERTIFICATION</p>
+                            <h3>Shadow Work Certification</h3>
+                            <p>Become a fully authorized energetic guide equipped to confidently escort global seekers across multi-dimensional matrix clearing frameworks.</p>
+                        </div>
+                        <div>
+                            <div class="course-details">
+                                <span><i class="far fa-clock"></i> 12 Weeks</span>
+                                <span><i class="far fa-file-alt"></i> 30 Lessons</span>
+                                <span><i class="fas fa-certificate"></i> Professional</span>
+                            </div>
+                            <a href="#contact" class="cta-btn" style="width: 100%;">Enroll / Inquire Course</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials System Layout -->
+    <section id="testimonials" class="reveal">
+        <div class="container">
+            <h2 class="section-header">Client Transformations</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-item">
+                    <p>"The grid healing integration completely shifted my auric framework. I felt immediate physical clarity and profound emotional re-coding within days."</p>
+                    <span>— Elara Vance, Intuitive Practitioner</span>
+                </div>
+                <div class="testimonial-item">
+                    <p>"Her structured approach to subconscious shadow work allowed me to safely locate and resolve multi-generational patterns that standard clinical paths missed entirely."</p>
+                    <span>— Marcus Thorne, Corporate Architect</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Accordion Layout Section -->
+    <section id="faq" class="bg-alt reveal">
+        <div class="container">
+            <h2 class="section-header">Frequently Aligned Answers</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question" id="faq1-title" aria-controls="faq1-desc">What is an energetic grid alignment? <i class="fas fa-chevron-down" aria-hidden="true"></i></div>
+                    <div class="faq-answer-wrapper" id="faq1-desc" aria-labelledby="faq1-title">
+                        <div class="faq-answer">It is a focused metaphysical sequence that cleanses environmental and internal aura overlays, stabilizing your vital fields back to match your natural source blueprints.</div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" id="faq2-title" aria-controls="faq2-desc">How long do I keep academy course access? <i class="fas fa-chevron-down" aria-hidden="true"></i></div>
+                    <div class="faq-answer-wrapper" id="faq2-desc" aria-labelledby="faq2-title">
+                        <div class="faq-answer">Once initialized, your profile holds lifetime operational access rights across all documentation updates and active core video files inside the secure academy platform.</div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" id="faq3-title" aria-controls="faq3-desc">Can I request personalized customized bundles? <i class="fas fa-chevron-down" aria-hidden="true"></i></div>
+                    <div class="faq-answer-wrapper" id="faq3-desc" aria-labelledby="faq3-title">
+                        <div class="faq-answer">Absolutely. Reach out through the secure terminal below detailing your present energetic targets, and we will formulate a distinct package setup for you.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formspree Production Ready Contact Terminal -->
+    <section id="contact" class="reveal">
+        <div class="container">
+            <h2 class="section-header">Initiate Alignment</h2>
+            <div class="contact-box">
+                <!-- Connect Formspree ID inside action field below when client provides their email endpoint -->
+                <form action="https://formspree.io/f/your_id_here" method="POST">
+                    <div class="form-group">
+                        <input type="text" name="name" placeholder="Your Full Sacred Name" required aria-label="Your Name">
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="email" placeholder="Your Secured Email Identity" required aria-label="Your Email Address">
+                    </div>
+                    <div class="form-group">
+                        <textarea name="intention" rows="5" placeholder="Share your energetic focus intention or list the specific session/course you are checking into..." required aria-label="Your Message Intention"></textarea>
+                    </div>
+                    <div style="text-align: center;">
+                        <button type="submit" class="cta-btn" style="background: var(--gold); color: var(--primary-bg); border: none; cursor: pointer; padding: 15px 45px; font-weight:600;">Transmit Intent</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rich Production Footer Ecosystem -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Celestial Boutique</h4>
+                    <p style="font-size: 0.85rem; line-height: 1.8;">An elegant, secure modern ecosystem designed to secure cosmic consciousness, structural matrix updates, and unified soul ascension parameters across global timelines.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Spotify Channel Link"><i class="fab fa-spotify" aria-hidden="true"></i></a>
+                        <a href="#" aria-label="YouTube Channel Link"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+                        <a href="#" aria-label="Instagram Profile Link"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                        <a href="#" aria-label="Pinterest Board Link"><i class="fab fa-pinterest" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Core Services</h4>
+                    <ul>
+                        <li><a href="#services">Grid Realignment</a></li>
+                        <li><a href="#services">Shadow Integration</a></li>
+                        <li><a href="#services">Council Transmission</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Academy Channels</h4>
+                    <ul>
+                        <li><a href="#courses">Spiritual Awakening</a></li>
+                        <li><a href="#courses">Chakra Masterclass</a></li>
+                        <li><a href="#courses">Shadow Certification</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support Framework</h4>
+                    <ul>
+                        <li><a href="#faq">Fulfillment FAQ</a></li>
+                        <li><a href="#contact">Consult Request</a></li>
+                        <li><a href="#">Privacy Sovereignty</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 <span>Celestial Therapeutic Boutique</span>. All Rights Reserved. Engineered with Metaphysical Precision.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Pure Optimized JavaScript System Logic -->
+    <script>
+        // 1. Smooth Interactivity: Sticky Transparent Header Mechanism
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('sticky');
+            } else {
+                header.classList.remove('sticky');
+            }
+            
+            // Back to Top Visibility Toggle
+            const btt = document.getElementById('back-to-top');
+            if (window.scrollY > 400) {
+                btt.classList.add('visible');
+            } else {
+                btt.classList.remove('visible');
+            }
+        });
+
+        // 2. High Performance Scroll Spy & Intersection Observer Animation Routine
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const reveals = document.querySelectorAll('.reveal');
+
+        const observerOptions = {
+            root: null,
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const sectionObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Trigger Scroll Animation
+                    if (entry.target.classList.contains('reveal')) {
+                        entry.target.classList.add('active');
+                    }
+                    
+                    // Track Nav Active Item State Switching
+                    const id = entry.target.getAttribute('id');
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${id}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => sectionObserver.observe(section));
+        reveals.forEach(reveal => sectionObserver.observe(reveal));
+
+        // 3. Ultra-Smooth Performance CSS Accordion Control
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const faqItem = button.parentElement;
+                const wrapper = button.nextElementSibling;
+                
+                // Close alternate visible sheets
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    if (item !== faqItem && item.classList.contains('active')) {
+                        item.classList.remove('active');
+                        item.querySelector('.faq-answer-wrapper').style.maxHeight = '0';
+                    }
+                });
+
+                faqItem.classList.toggle('active');
+
+                if (faqItem.classList.contains('active')) {
+                    wrapper.style.maxHeight = wrapper.scrollHeight + "px";
+                    button.setAttribute('aria-expanded', 'true');
+                } else {
+                    wrapper.style.maxHeight = '0';
+                    button.setAttribute('aria-expanded', 'false');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
